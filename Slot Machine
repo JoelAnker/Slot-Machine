@@ -1,0 +1,53 @@
+import random
+
+coins = 100
+print(f"You have {coins} coins")
+spin = "ready"
+askQuestion = "Yes"
+if coins > 20:
+    question = input("Would you like to spin for 20 coins?")
+else:
+    print("Cannot afford spin.")
+
+while askQuestion == "Yes" and coins > 19:
+        if question == "no":
+            askQuestion = "no"
+            print("Good decision.")
+        elif question == "yes":
+            spin = ("Cherry", "Lemon", "Diamond", "Star", "Seven")
+            slotOne = random.choice(spin)
+            slotTwo = random.choice(spin)
+            slotThree = random.choice(spin)
+            print(slotOne, slotTwo, slotThree)
+            spin = "spun"
+        if spin == "spun":
+            coins -= 20
+            if slotOne == slotTwo == slotThree:
+                if slotOne == "Seven":
+                    print("Congrats, you won 200 coins!")
+                    coins += 200
+                elif slotOne == "Diamond":
+                    print("Congrats, you won 100 coins!")
+                    coins += 100
+                else:
+                    print("You won 50 coins!")
+                    coins += 50
+
+            if slotOne == slotTwo or slotTwo == slotThree:
+                if slotTwo == "Seven":
+                    print("You won 50 coins!")
+                    coins += 50
+                elif slotTwo == "Diamond":
+                    print("You won 25 coins!")
+                    coins += 25
+                else:
+                    print("You won 10 coins!")
+                    coins += 10
+            else:
+                    print("You won nothing.")
+            spin = "ready"
+            print(f"You have {coins} coins")
+            question = input("Would you like to spin for 20 coins?")
+if coins < 21:
+    print("You don't have enough coins")
+
